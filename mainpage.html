@@ -1,0 +1,413 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerHub</title>
+  <link rel="stylesheet" href="mainpage.css">
+</head>
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- DaisyUI plugin -->
+<script>
+  tailwind.config = {
+    plugins: [daisyui],
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.js"></script>
+
+
+
+<body>
+
+<!-- Navbar -->
+<!-- Navbar -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white shadow-md backdrop-blur-sm">
+  <div class="flex items-center justify-between px-6 py-4">
+
+    <!-- Logo -->
+    <a href="#home" class="text-2xl font-extrabold text-sky-600 tracking-tight hover:text-sky-700 transition-colors duration-300">
+      CareerHub
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-8">
+      <ul class="flex items-center gap-8 font-medium text-gray-700">
+        <li><a href="#home" class="hover:text-sky-600 transition-colors duration-300">Home</a></li>
+        <li><a href="#about" class="hover:text-sky-600 transition-colors duration-300">About</a></li>
+        <li><a href="#analytics" class="hover:text-sky-600 transition-colors duration-300">Analytics</a></li>
+        <li><a href="#jobs" class="hover:text-sky-600 transition-colors duration-300">Jobs</a></li>
+        <li><a href="#blog" class="hover:text-sky-600 transition-colors duration-300">Advice</a></li>
+      </ul>
+
+      <a href="signup.html" 
+         class="bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-transform duration-300">
+        Sign Up
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <div class="md:hidden">
+      <button id="menu-toggle" class="p-2 rounded-md hover:bg-gray-100 transition-colors duration-300 focus:outline-none">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 transform -translate-y-full transition-transform duration-500">
+
+    <!-- X Button to close -->
+    <button id="menu-close" class="absolute top-6 right-6 text-gray-700 text-3xl font-bold hover:text-sky-600 focus:outline-none">
+      &times;
+    </button>
+
+    <a href="#home" class="mobile-link text-gray-700 text-xl hover:text-sky-600 transition-colors duration-300">Home</a>
+    <a href="#about" class="mobile-link text-gray-700 text-xl hover:text-sky-600 transition-colors duration-300">About</a>
+    <a href="#analytics" class="mobile-link text-gray-700 text-xl hover:text-sky-600 transition-colors duration-300">Analytics</a>
+    <a href="#jobs" class="mobile-link text-gray-700 text-xl hover:text-sky-600 transition-colors duration-300">Jobs</a>
+    <a href="#blog" class="mobile-link text-gray-700 text-xl hover:text-sky-600 transition-colors duration-300">Advice</a>
+    <a href="signup.html" class="mobile-link bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold px-6 py-2 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-transform duration-300">
+      Sign Up
+    </a>
+  </div>
+</nav>
+
+<script>
+const toggleBtn = document.getElementById("menu-toggle");
+const closeBtn = document.getElementById("menu-close");
+const mobileMenu = document.getElementById("mobile-menu");
+
+let menuOpen = false;
+
+// Toggle mobile menu
+toggleBtn.addEventListener("click", () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle("-translate-y-full");
+  mobileMenu.classList.toggle("translate-y-0");
+});
+
+// Close mobile menu using X button
+closeBtn.addEventListener("click", () => {
+  menuOpen = false;
+  mobileMenu.classList.add("-translate-y-full");
+  mobileMenu.classList.remove("translate-y-0");
+});
+
+// Close mobile menu when clicking any link
+document.querySelectorAll(".mobile-link").forEach(link => {
+  link.addEventListener("click", () => {
+    menuOpen = false;
+    mobileMenu.classList.add("-translate-y-full");
+    mobileMenu.classList.remove("translate-y-0");
+  });
+});
+
+// Optional: Add shadow to navbar on scroll
+window.addEventListener("scroll", () => {
+  const navbar = document.getElementById("navbar");
+  if(window.scrollY > 50){
+    navbar.classList.add("shadow-lg");
+  } else {
+    navbar.classList.remove("shadow-lg");
+  }
+});
+</script>
+
+
+<!-- ====== Hero Section ====== -->
+<!-- ====== Hero Section ====== -->
+<section id="home" 
+  class="relative flex items-center justify-center min-h-screen 
+         bg-gradient-to-br from-indigo-700 via-sky-600 to-purple-800 
+         text-white overflow-hidden">
+
+  <!-- Subtle Background Pattern or Blur Layer -->
+  <div class="absolute inset-0 bg-[url('https://www.toptal.com/designers/subtlepatterns/patterns/dot-grid.png')] opacity-10"></div>
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+
+  <!-- Decorative Light Gradient Circles -->
+  <div class="absolute top-0 left-0 w-72 h-72 bg-purple-500/30 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 bg-sky-400/30 rounded-full blur-3xl"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-6 max-w-3xl animate-fadeIn">
+    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight mb-6 drop-shadow-lg">
+      Find Your <span class="text-sky-300">Dream Job</span>
+    </h1>
+    <p class="text-lg md:text-2xl text-gray-200 mb-10 leading-relaxed">
+      Connect with top companies and explore thousands of career opportunities 
+      that match your passion and skills.
+    </p>
+
+    <div class="flex justify-center gap-4">
+      <a href="agency.html" 
+         class="bg-sky-500 hover:bg-sky-400 text-white font-semibold 
+                px-8 py-3 rounded-full shadow-lg shadow-sky-500/40 
+                transition-transform duration-300 transform hover:scale-110 active:scale-95">
+        🔍 Find Jobs
+      </a>
+      <a href="#about" 
+         class="border-2 border-white/70 hover:border-sky-300 hover:text-sky-300 
+                text-white font-semibold px-8 py-3 rounded-full 
+                transition-transform duration-300 transform hover:scale-110 active:scale-95">
+        Learn More
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 animate-bounce">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>
+
+
+
+
+
+  <!-- ====== Analytics / Stats ====== -->
+<section id="analytics" class="py-20 bg-gray-50 text-gray-800">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-12 scroll-animate">Our Impact</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="bg-white rounded-xl shadow-lg p-8 hover:scale-105 transition transform duration-300 scroll-animate">
+        <h3 class="text-4xl font-bold text-sky-600">1500</h3>
+        <p class="mt-2 text-gray-600 font-medium">Jobs Posted</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-8 hover:scale-105 transition transform duration-300 scroll-animate">
+        <h3 class="text-4xl font-bold text-indigo-600">1200</h3>
+        <p class="mt-2 text-gray-600 font-medium">Companies</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-8 hover:scale-105 transition transform duration-300 scroll-animate">
+        <h3 class="text-4xl font-bold text-purple-600">50000</h3>
+        <p class="mt-2 text-gray-600 font-medium">Applicants</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-8 hover:scale-105 transition transform duration-300 scroll-animate">
+        <h3 class="text-4xl font-bold text-teal-600">100</h3>
+        <p class="mt-2 text-gray-600 font-medium">Countries</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="about"></section>
+<!-- ====== How It Works ====== -->
+<section class="py-20 bg-white text-gray-800">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-12 scroll-animate animate-fade-slide-up">How It Works</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Step 1 -->
+      <div class="step bg-gray-50 rounded-xl p-8 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up">
+        <div class="w-12 h-12 rounded-full bg-sky-600 text-white flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+          1
+        </div>
+        <h3 class="text-xl font-bold mb-2">Create Account</h3>
+        <p class="text-gray-600">Sign up as a job seeker or employer to get started.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step bg-gray-50 rounded-xl p-8 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay">
+        <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+          2
+        </div>
+        <h3 class="text-xl font-bold mb-2">Search & Post Jobs</h3>
+        <p class="text-gray-600">Job seekers explore opportunities, employers post jobs easily.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step bg-gray-50 rounded-xl p-8 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay2">
+        <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+          3
+        </div>
+        <h3 class="text-xl font-bold mb-2">Connect</h3>
+        <p class="text-gray-600">Apply for jobs or review candidates instantly.</p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step bg-gray-50 rounded-xl p-8 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay3">
+        <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center mx-auto mb-4 font-bold text-lg">
+          4
+        </div>
+        <h3 class="text-xl font-bold mb-2">Get Hired</h3>
+        <p class="text-gray-600">Start your new career or hire the right talent.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== Categories ====== -->
+<section class="py-20 bg-gray-50 text-gray-800">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-12 scroll-animate animate-fade-slide-up">Featured Categories</h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up">
+        <span class="text-3xl block mb-2">💻</span>
+        <span class="font-semibold text-lg">IT & Software</span>
+      </div>
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay">
+        <span class="text-3xl block mb-2">📊</span>
+        <span class="font-semibold text-lg">Business</span>
+      </div>
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay2">
+        <span class="text-3xl block mb-2">🎨</span>
+        <span class="font-semibold text-lg">Design</span>
+      </div>
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay3">
+        <span class="text-3xl block mb-2">📢</span>
+        <span class="font-semibold text-lg">Marketing</span>
+      </div>
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay4">
+        <span class="text-3xl block mb-2">⚙️</span>
+        <span class="font-semibold text-lg">Engineering</span>
+      </div>
+
+      <div class="category-card bg-white rounded-xl p-6 shadow-lg hover:scale-105 transition transform duration-300 scroll-animate animate-fade-slide-up-delay5">
+        <span class="text-3xl block mb-2">🏥</span>
+        <span class="font-semibold text-lg">Healthcare</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>What People Say</h2>
+    <div class="testimonial-cards">
+      <div class="testimonial">
+        <p>"I found my dream job within two weeks! Highly recommended."</p>
+        <h4>- Sarah M.</h4>
+      </div>
+      <div class="testimonial">
+        <p>"Posting jobs was so easy, and I hired a great developer quickly."</p>
+        <h4>- Mark T.</h4>
+      </div>
+      <div class="testimonial">
+        <p>"The best job portal with a clean and professional design."</p>
+        <h4>- Anna K.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <h2>Ready to Get Started?</h2>
+    <p>Join thousands of professionals and companies today.</p>
+    <a href="signup.html" class="btn">Join Now</a>
+  </section>
+
+
+
+  <!-- ====== Career Advice / Blog ====== -->
+  <section id="blog" class="py-20 bg-gray-100 text-gray-800">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-12 animate-fade-slide-up">Career Advice</h2>
+
+    <div class="flex flex-col gap-6">
+      
+      <!-- Blog Post 1 -->
+      <div class="blog-post bg-gradient-to-r from-sky-500 to-indigo-500 text-white rounded-xl shadow-lg p-6 hover:scale-105 transition transform duration-300 animate-fade-slide-up">
+        <div class="blog-header flex justify-between items-center cursor-pointer">
+          <h3 class="text-xl font-bold">How to Write a Professional CV</h3>
+          <button class="toggle-btn w-10 h-10 rounded-full bg-white text-indigo-600 font-bold hover:bg-gray-100 transition">+</button>
+        </div>
+        <div class="blog-content max-h-0 overflow-hidden transition-all duration-500 mt-4">
+          <p>Learn how to make your CV stand out and get noticed by recruiters.</p>
+          <ul class="mt-2 list-disc list-inside">
+            <li>Highlight your key achievements.</li>
+            <li>Use clear formatting and structure.</li>
+            <li>Tailor your CV for each job.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Blog Post 2 -->
+      <div class="blog-post bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-xl shadow-lg p-6 hover:scale-105 transition transform duration-300 animate-fade-slide-up-delay">
+        <div class="blog-header flex justify-between items-center cursor-pointer">
+          <h3 class="text-xl font-bold">Mastering Job Interviews</h3>
+          <button class="toggle-btn w-10 h-10 rounded-full bg-white text-pink-600 font-bold hover:bg-gray-100 transition">+</button>
+        </div>
+        <div class="blog-content max-h-0 overflow-hidden transition-all duration-500 mt-4">
+          <p>Tips and techniques to ace your next job interview confidently.</p>
+          <ul class="mt-2 list-disc list-inside">
+            <li>Research the company beforehand.</li>
+            <li>Prepare answers for common questions.</li>
+            <li>Show enthusiasm and confidence.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- ====== Footer ====== -->
+<footer class="bg-gradient-to-r from-sky-600 to-indigo-700 text-white py-12 animate-fade-slide-up">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+    
+    <!-- Logo & Description -->
+    <div>
+      <h3 class="text-3xl font-extrabold mb-4">CareerHub</h3>
+      <p class="text-gray-200">Connecting job seekers and top companies worldwide.</p>
+      <div class="flex justify-center md:justify-start gap-4 mt-4">
+        <a href="#" class="hover:text-yellow-300 transition"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-pink-400 transition"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-red-500 transition"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div>
+      <h4 class="font-bold text-xl mb-4">Quick Links</h4>
+      <ul class="space-y-2">
+        <li><a href="#home" class="hover:text-yellow-300 transition">Home</a></li>
+        <li><a href="#about" class="hover:text-yellow-300 transition">About</a></li>
+        <li><a href="#jobs" class="hover:text-yellow-300 transition">Jobs</a></li>
+        <li><a href="#blog" class="hover:text-yellow-300 transition">Advice</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-bold text-xl mb-4">Contact Us</h4>
+      <p>Email: <a href="mailto:info@careerhub.com" class="hover:text-yellow-300 transition">info@careerhub.com</a></p>
+      <p>Phone: <a href="tel:+38344123456" class="hover:text-yellow-300 transition">+383 44 123 456</a></p>
+      <p class="mt-4 text-gray-300">&copy; 2025 CareerHub. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+
+  <script src="mainpage.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.js"></script>
+
+
+
+
+
+</body>
+</html>
